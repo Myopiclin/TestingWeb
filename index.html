@@ -2,19 +2,125 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Website</title>
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100%;
-      background: white;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Game</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #111111;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.homepage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  font-size: clamp(45px, 10vw, 85px);
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 18px;
+  color: #aaaaaa;
+  margin-bottom: 35px;
+}
+
+button {
+  width: 220px;
+  padding: 17px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.play {
+  background: #ffffff;
+  color: #111111;
+}
+
+.settings {
+  background: #333333;
+  color: white;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+#settingsPanel {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  background: #222222;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 350px;
+}
+</style>
 </head>
+
 <body>
+
+<div class="homepage">
+
+  <!-- CHANGE YOUR TITLE HERE -->
+  <h1>MY GAME</h1>
+
+  <!-- CHANGE YOUR SUBTITLE HERE -->
+  <p>Welcome to my game.</p>
+
+  <button class="play" onclick="playGame()">
+    PLAY
+  </button>
+
+  <button class="settings" onclick="openSettings()">
+    SETTINGS
+  </button>
+
+  <div id="settingsPanel">
+    <h2>Settings</h2>
+    <p>Game settings will go here.</p>
+
+    <button class="settings" onclick="closeSettings()">
+      BACK
+    </button>
+  </div>
+
+</div>
+
+<script>
+
+function playGame() {
+  alert("Game starting!");
+}
+
+function openSettings() {
+  document.getElementById("settingsPanel").style.display = "block";
+}
+
+function closeSettings() {
+  document.getElementById("settingsPanel").style.display = "none";
+}
+
+</script>
+
 </body>
 </html>
