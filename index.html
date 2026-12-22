@@ -19,25 +19,14 @@ body {
   font-family: Arial, sans-serif;
 }
 
-.homepage {
+.page {
   min-height: 100vh;
-  display: flex;
+  display: none;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   padding: 20px;
-}
-
-h1 {
-  font-size: clamp(45px, 10vw, 85px);
-  margin-bottom: 10px;
-}
-
-p {
-  font-size: 18px;
-  color: #aaaaaa;
-  margin-bottom: 35px;
 }
 
 button {
@@ -51,9 +40,49 @@ button {
   cursor: pointer;
 }
 
-.play {
+button:hover {
+  opacity: 0.8;
+}
+
+/* WARNING PAGE */
+
+#warningPage {
+  display: flex;
+}
+
+#warningPage h1 {
+  color: #ff3333;
+  font-size: 45px;
+}
+
+.warningText {
+  max-width: 500px;
+  color: #cccccc;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.confirm {
   background: #ffffff;
   color: #111111;
+}
+
+/* MAIN MENU */
+
+#mainMenu h1 {
+  font-size: clamp(45px, 10vw, 85px);
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #aaaaaa;
+  font-size: 18px;
+  margin-bottom: 35px;
+}
+
+.play {
+  background: white;
+  color: black;
 }
 
 .settings {
@@ -61,9 +90,7 @@ button {
   color: white;
 }
 
-button:hover {
-  opacity: 0.8;
-}
+/* SETTINGS */
 
 #settingsPanel {
   display: none;
@@ -74,18 +101,44 @@ button:hover {
   width: 100%;
   max-width: 350px;
 }
+
 </style>
 </head>
 
 <body>
 
-<div class="homepage">
+<!-- WARNING PAGE -->
 
-  <!-- CHANGE YOUR TITLE HERE -->
+<div class="page" id="warningPage">
+
+  <h1>WARNING</h1>
+
+  <div class="warningText">
+    <p>
+      <!-- CHANGE YOUR WARNING TEXT HERE -->
+      Please read this warning before continuing.
+    </p>
+
+    <p>
+      By pressing CONFIRM, you acknowledge this warning
+      and agree to continue.
+    </p>
+  </div>
+
+  <button class="confirm" onclick="confirmWarning()">
+    CONFIRM
+  </button>
+
+</div>
+
+
+<!-- MAIN MENU -->
+
+<div class="page" id="mainMenu">
+
   <h1>MY GAME</h1>
 
-  <!-- CHANGE YOUR SUBTITLE HERE -->
-  <p>Welcome to my game.</p>
+  <p class="subtitle">Welcome to my game.</p>
 
   <button class="play" onclick="playGame()">
     PLAY
@@ -106,15 +159,29 @@ button:hover {
 
 </div>
 
+
 <script>
+
+// WARNING CONFIRMATION
+
+function confirmWarning() {
+  document.getElementById("warningPage").style.display = "none";
+  document.getElementById("mainMenu").style.display = "flex";
+}
+
+// PLAY BUTTON
 
 function playGame() {
   alert("Game starting!");
 }
 
+// SETTINGS BUTTON
+
 function openSettings() {
   document.getElementById("settingsPanel").style.display = "block";
 }
+
+// SETTINGS BACK BUTTON
 
 function closeSettings() {
   document.getElementById("settingsPanel").style.display = "none";
