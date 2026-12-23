@@ -4,10 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>My Game</title>
-
-<script src="https://js.stripe.com/v3/"></script>
+<title>Pink Dreams</title>
 
 <style>
 * {
@@ -18,671 +15,627 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: Arial, sans-serif;
-  color: #c65c98;
-  background: linear-gradient(
-    135deg,
-    #fff1d9,
-    #fff4f8,
-    #ffe5f2
-  );
-  overflow-x: hidden;
+  color: #a34478;
+  background: linear-gradient(135deg, #ffd6e9, #f5b8db, #eac9ff);
+  padding: 20px;
 }
 
-/* FLOATING HEARTS */
-
-.heart {
-  position: fixed;
-  color: #f4a8ce;
-  opacity: .4;
-  animation: float 10s infinite linear;
-  pointer-events: none;
-  z-index: 0;
-}
-
-@keyframes float {
-  from {
-    transform: translateY(100vh) rotate(0deg);
-  }
-  to {
-    transform: translateY(-100px) rotate(360deg);
-  }
-}
-
-/* PAGES */
-
-.page {
-  min-height: 100vh;
-  display: none;
-  justify-content: center;
-  align-items: center;
-  padding: 25px 15px;
-  position: relative;
-  z-index: 1;
-}
-
-#warningPage {
-  display: flex;
-}
-
-/* CARDS */
-
-.menu-card {
-  width: 100%;
-  max-width: 420px;
-  padding: 35px 25px;
-  border-radius: 22px;
-  background: rgba(255,255,255,.7);
-  border: 1px solid white;
-  box-shadow: 0 15px 45px rgba(225,120,170,.15);
-  backdrop-filter: blur(15px);
+.container {
+  max-width: 480px;
+  margin: 25px auto;
+  padding: 25px;
+  background: rgba(255,255,255,0.75);
+  border: 2px solid white;
+  border-radius: 28px;
+  box-shadow: 0 10px 35px #c875a655;
   text-align: center;
 }
 
-/* LOGO */
-
-.logo {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background: linear-gradient(135deg,#ffe0ed,#f7afd2);
-  border: 4px solid white;
-  box-shadow: 0 0 0 4px #f4c3dc;
-  margin: 0 auto 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 55px;
-}
-
 h1 {
-  font-size: 34px;
-  color: #e875b7;
-  margin: 12px 0;
-  overflow-wrap: anywhere;
+  color: #c34e8d;
+  font-size: 32px;
+  margin: 10px 0 20px;
 }
 
-.subtitle {
-  color: #d58bb3;
-  font-size: 14px;
-  margin-bottom: 30px;
+h2 {
+  color: #c34e8d;
 }
 
-/* BUTTONS */
+p {
+  line-height: 1.6;
+}
 
-.menu-button {
+.page {
+  display: none;
+}
+
+.page.active {
   display: block;
+}
+
+button {
   width: 100%;
   padding: 15px;
-  margin: 12px 0;
-  border-radius: 30px;
-  border: 1px solid #f0c2da;
-  background: rgba(255,255,255,.8);
-  color: #bd6a98;
-  font-size: 15px;
+  margin: 9px 0;
+  border: none;
+  border-radius: 18px;
+  background: #df78ad;
+  color: white;
+  font-size: 17px;
   font-weight: bold;
   cursor: pointer;
-  transition: .2s;
+  transition: 0.2s;
 }
 
-.menu-button:hover {
-  transform: scale(1.03);
+button:hover {
+  transform: scale(1.02);
+  background: #cb6099;
 }
 
-.primary {
-  background: linear-gradient(90deg,#ee9ac9,#ed75b8);
-  color: white;
-  border: none;
-  box-shadow: 0 5px 15px #ed9acb80;
+button.secondary {
+  background: #e9a1c5;
 }
 
-.footer {
-  margin-top: 25px;
-  font-size: 12px;
-  color: #db9bbc;
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
 }
 
-/* SETTINGS */
+.panel {
+  background: #fbe0ed;
+  padding: 17px;
+  border-radius: 18px;
+  margin: 15px 0;
+  text-align: left;
+}
 
-.setting-option {
-  padding: 15px;
-  background: white;
-  border-radius: 12px;
-  margin: 12px 0;
+.notice {
+  background: #ffe2ed;
+  border: 1px solid #e69abd;
+  border-radius: 15px;
+  padding: 13px;
+  margin: 15px 0;
+  color: #a34478;
+  display: none;
+}
+
+.amount {
+  font-size: 32px;
+  font-weight: bold;
+  color: #c34e8d;
+  margin: 12px;
 }
 
 input[type="range"] {
   width: 100%;
-  accent-color: #ed83bd;
+  accent-color: #d96ba5;
 }
 
-/* PAYMENT */
+input[type="checkbox"] {
+  accent-color: #d96ba5;
+  transform: scale(1.2);
+  margin-right: 8px;
+}
 
-.payment-info {
-  background: #fff8fb;
-  padding: 15px;
-  border-radius: 12px;
-  text-align: left;
-  margin: 15px 0;
-  font-size: 13px;
+label {
   line-height: 1.6;
-}
-
-.consent {
-  display: flex;
-  gap: 10px;
-  text-align: left;
-  align-items: flex-start;
-  font-size: 13px;
-  line-height: 1.5;
-  margin: 18px 0;
-}
-
-.consent input {
-  margin-top: 4px;
-  accent-color: #ed83bd;
-}
-
-#payment-form {
-  text-align: left;
-  margin-top: 20px;
 }
 
 #payment-element {
   background: white;
   padding: 15px;
   border-radius: 12px;
+  margin-top: 12px;
+}
+
+.small {
+  font-size: 12px;
+  color: #995d7c;
 }
 
 .status {
-  font-size: 13px;
-  margin: 15px 0;
-  overflow-wrap: anywhere;
+  font-weight: bold;
+  margin: 10px 0;
 }
 
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+.heart {
+  position: fixed;
+  top: -30px;
+  color: #ffffff99;
+  font-size: 22px;
+  pointer-events: none;
+  animation: fall 9s linear infinite;
 }
 
-@media(max-width:450px) {
-  .menu-card {
-    padding: 28px 20px;
-  }
-
-  h1 {
-    font-size: 29px;
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
   }
 }
 </style>
+
+<!-- Stripe's public browser library. Never put a secret key here. -->
+<script src="https://js.stripe.com/v3/"></script>
 </head>
 
 <body>
 
-<div id="hearts"></div>
+<div class="container">
 
-<!-- WARNING PAGE -->
+  <h1>♡ PINK DREAMS ♡</h1>
 
-<section class="page" id="warningPage">
-  <div class="menu-card">
+  <!-- MAIN MENU -->
+  <section id="menu" class="page active">
+    <h2>MAIN MENU</h2>
+    <p>Your next adventure awaits!</p>
 
-    <h1 style="color:#ed7197">WARNING</h1>
-
-    <p class="subtitle">
-      Please read before continuing.
-    </p>
-
-    <div class="payment-info">
-      Welcome to this game.
-
-      Please be aware that this website may offer
-      optional paid features.
-
-      No payment will be made unless you separately
-      authorise the relevant payment conditions.
-    </div>
-
-    <button class="menu-button primary"
-      onclick="openPage('menuPage')">
-      CONFIRM
+    <button onclick="playGame()">♡ PLAY ♡</button>
+    <button class="secondary" onclick="openSettings()">
+      SETTINGS
     </button>
-
-  </div>
-</section>
-
-
-<!-- MAIN MENU -->
-
-<section class="page" id="menuPage">
-  <div class="menu-card">
-
-    <div class="logo">♡</div>
-
-    <!-- CHANGE YOUR GAME NAME HERE -->
-    <h1>MY GAME</h1>
-
-    <div class="subtitle">
-      ✧ your adventure begins here ✧
-    </div>
-
-    <button class="menu-button primary"
-      onclick="openPage('gamePage')">
-      ▶ PLAY GAME
-    </button>
-
-    <button class="menu-button"
-      onclick="continueGame()">
-      CONTINUE
-    </button>
-
-    <button class="menu-button"
-      onclick="openPage('settingsPage')">
-      ⚙ SETTINGS
-    </button>
-
-    <button class="menu-button"
-      onclick="openPage('paymentPage')">
-      ♡ PAYMENT SETTINGS
-    </button>
-
-    <button class="menu-button"
-      onclick="openPage('creditsPage')">
+    <button class="secondary" onclick="openPage('credits')">
       CREDITS
     </button>
 
-    <div class="footer">
-      ✧ made with love ✧
-    </div>
-
-  </div>
-</section>
-
-
-<!-- GAME PAGE -->
-
-<section class="page" id="gamePage">
-  <div class="menu-card">
-
-    <h1>GAME</h1>
-
-    <p>Your actual game will go here.</p>
-
-    <button class="menu-button"
-      onclick="openPage('menuPage')">
-      BACK TO MENU
-    </button>
-
-  </div>
-</section>
-
-
-<!-- SETTINGS PAGE -->
-
-<section class="page" id="settingsPage">
-  <div class="menu-card">
-
-    <h1>SETTINGS</h1>
-
-    <div class="setting-option">
-      <p>Music Volume</p>
-      <input type="range" min="0" max="100" value="50">
-    </div>
-
-    <div class="setting-option">
-      <p>Sound Volume</p>
-      <input type="range" min="0" max="100" value="70">
-    </div>
-
-    <button class="menu-button"
-      onclick="openPage('menuPage')">
-      BACK
-    </button>
-
-  </div>
-</section>
-
-
-<!-- PAYMENT SETTINGS PAGE -->
-
-<section class="page" id="paymentPage">
-  <div class="menu-card">
-
-    <h1>PAYMENT SETTINGS</h1>
-
-    <p class="subtitle">
-      Manage your payment method.
+    <p class="small">
+      No saved games · Every game starts fresh
     </p>
+  </section>
 
-    <div class="payment-info">
+  <!-- SETTINGS -->
+  <section id="settings" class="page">
+    <h2>♡ SETTINGS ♡</h2>
 
-      <strong>Payment information</strong>
+    <div id="warning" class="notice">
+      Please set your game budget and complete payment setup
+      before playing.
+    </div>
 
-      <p id="paymentStatus">
-        No payment method linked.
+    <div class="panel">
+      <h3>Choose your game budget</h3>
+
+      <div class="amount" id="budgetDisplay">£20</div>
+
+      <input
+        type="range"
+        id="budgetSlider"
+        min="20"
+        max="1000"
+        step="10"
+        value="20"
+        oninput="updateBudget()"
+      >
+
+      <p class="small">
+        Minimum: £20 · Maximum: £1,000
+      </p>
+    </div>
+
+    <div class="panel">
+      <h3>Your payment limits</h3>
+
+      <p>
+        Maximum charge per event:
+        <strong id="eventCap">£1.00</strong>
       </p>
 
       <p>
-        Payments are only attempted for qualifying
-        game events that you have authorised.
+        Maximum total game spending:
+        <strong id="totalCap">£20.00</strong>
       </p>
 
+      <p class="small">
+        Each event can charge up to 5% of your selected budget.
+        Your total charges cannot exceed your budget.
+      </p>
     </div>
 
-    <div class="payment-info">
+    <div class="panel">
+      <h3>♡ Payment card</h3>
 
-      <strong>Automatic payment conditions</strong>
-
-      <ul>
-        <li>Game events may trigger charges.</li>
-        <li>Charges can vary according to the disclosed
-            event pricing rules.</li>
-        <li>Maximum charge per event: £5.</li>
-        <li>You can withdraw permission for future charges.</li>
-        <li>Your bank may occasionally request authentication.</li>
-      </ul>
-
-    </div>
-
-    <label class="consent">
-      <input type="checkbox" id="paymentConsent">
-
-      <span>
-        I have read and agree to the automatic payment
-        conditions above, including the maximum £5
-        charge per event.
-      </span>
-    </label>
-
-    <button class="menu-button primary"
-      id="setupButton"
-      onclick="showCardForm()">
-      LINK PAYMENT CARD
-    </button>
-
-    <form id="payment-form" style="display:none">
+      <p class="small">
+        Card details are entered securely through Stripe.
+        They are not stored in this website.
+      </p>
 
       <div id="payment-element"></div>
 
-      <button class="menu-button primary"
-        id="submitPayment"
-        type="submit">
-        SAVE PAYMENT METHOD
+      <button id="connectCardButton" onclick="connectCard()">
+        LINK PAYMENT CARD
       </button>
 
-    </form>
+      <p id="cardStatus" class="status">
+        No card linked for this session.
+      </p>
+    </div>
 
-    <div class="status" id="paymentMessage"></div>
+    <div class="panel">
+      <h3>Payment permission</h3>
 
-    <button class="menu-button"
-      onclick="openPage('menuPage')">
+      <label>
+        <input
+          type="checkbox"
+          id="consent"
+          onchange="updateConsent()"
+        >
+        I authorise event-based payments during this game session.
+        Each event can charge up to 5% of my selected budget,
+        and total charges cannot exceed my budget. I understand
+        my bank may sometimes require additional authentication.
+      </label>
+    </div>
+
+    <p class="small">
+      Your game session and payment permission are temporary.
+      You will need to set them up again next time.
+    </p>
+
+    <button onclick="saveSettings()">
+      SAVE SETTINGS
+    </button>
+
+    <button class="secondary" onclick="openPage('menu')">
       BACK TO MENU
     </button>
+  </section>
 
-  </div>
-</section>
+  <!-- GAME -->
+  <section id="game" class="page">
+    <h2>♡ NEW GAME ♡</h2>
 
+    <p>Your new adventure has started!</p>
 
-<!-- CREDITS PAGE -->
+    <div class="panel">
+      <p>Session budget:</p>
+      <div class="amount" id="gameBudget">£0</div>
+      <p>Maximum event charge:</p>
+      <strong id="gameEventCap">£0</strong>
+    </div>
 
-<section class="page" id="creditsPage">
-  <div class="menu-card">
+    <p class="small">
+      This is the game screen placeholder. Your actual game
+      mechanics will go here.
+    </p>
 
-    <h1>CREDITS</h1>
+    <button onclick="endGame()">END GAME</button>
+  </section>
 
-    <p>Game created by YOU.</p>
-
-    <p>Thank you for playing!</p>
-
-    <button class="menu-button"
-      onclick="openPage('menuPage')">
+  <!-- CREDITS -->
+  <section id="credits" class="page">
+    <h2>CREDITS ♡</h2>
+    <p>Made with love and sparkles!</p>
+    <button class="secondary" onclick="openPage('menu')">
       BACK
     </button>
+  </section>
 
-  </div>
-</section>
-
+</div>
 
 <script>
-
-// --------------------------------
-// PAGE NAVIGATION
-// --------------------------------
-
-function openPage(pageId) {
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.style.display = "none";
-  });
-
-  document.getElementById(pageId).style.display = "flex";
-}
-
-
-// --------------------------------
-// GAME MENU
-// --------------------------------
-
-function continueGame() {
-  alert("No saved game found!");
-}
-
-
-// --------------------------------
-// FLOATING HEARTS
-// --------------------------------
-
-const heartContainer =
-  document.getElementById("hearts");
-
-for (let i = 0; i < 18; i++) {
-
-  const heart = document.createElement("div");
-
-  heart.className = "heart";
-  heart.textContent = "♥";
-
-  heart.style.left = Math.random() * 100 + "%";
-  heart.style.fontSize =
-    (10 + Math.random() * 15) + "px";
-
-  heart.style.animationDuration =
-    (6 + Math.random() * 8) + "s";
-
-  heart.style.animationDelay =
-    Math.random() * 8 + "s";
-
-  heartContainer.appendChild(heart);
-}
-
-
-// --------------------------------
-// STRIPE CONFIGURATION
-// --------------------------------
-
-// Insert your Stripe PUBLISHABLE key.
-// Never put your secret key here.
-
-const STRIPE_PUBLIC_KEY = "YOUR_STRIPE_PUBLISHABLE_KEY";
+/*
+  IMPORTANT:
+  Set this to your Stripe PUBLISHABLE key.
+  Never put your Stripe secret key in this file.
+*/
+const STRIPE_PUBLISHABLE_KEY = "YOUR_STRIPE_PUBLISHABLE_KEY";
 
 let stripe = null;
 let elements = null;
-let setupComplete = false;
+let cardReady = false;
+let sessionStarted = false;
+let setupInProgress = false;
 
+// These values intentionally reset whenever the page is loaded.
+let budget = 0;
+let consentGiven = false;
 
-// --------------------------------
-// CREATE STRIPE CARD FORM
-// --------------------------------
+function openPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
 
-async function showCardForm() {
+  document.getElementById(pageId).classList.add("active");
+}
 
-  const consent =
-    document.getElementById("paymentConsent");
+function openSettings() {
+  document.getElementById("warning").style.display = "none";
+  openPage("settings");
+}
 
-  const message =
-    document.getElementById("paymentMessage");
+function updateBudget() {
+  budget = Number(
+    document.getElementById("budgetSlider").value
+  );
 
-  if (!consent.checked) {
-    message.textContent =
-      "Please agree to the payment conditions first.";
+  document.getElementById("budgetDisplay").textContent =
+    "£" + budget.toFixed(2);
+
+  const cap = Math.max(1, Math.floor(budget * 0.05));
+
+  document.getElementById("eventCap").textContent =
+    "£" + cap.toFixed(2);
+
+  document.getElementById("totalCap").textContent =
+    "£" + budget.toFixed(2);
+}
+
+function updateConsent() {
+  consentGiven =
+    document.getElementById("consent").checked;
+}
+
+function saveSettings() {
+  updateBudget();
+  updateConsent();
+
+  if (budget < 20 || budget > 1000) {
+    alert("Please choose a budget between £20 and £1,000.");
     return;
   }
 
-  if (STRIPE_PUBLIC_KEY.includes("YOUR_")) {
-    message.textContent =
-      "Stripe has not been configured yet.";
+  if (!consentGiven) {
+    alert("Please agree to the payment terms.");
     return;
   }
+
+  if (!cardReady) {
+    alert("Please link your payment card first.");
+    return;
+  }
+
+  alert("Settings saved for this session!");
+  openPage("menu");
+}
+
+async function connectCard() {
+  if (setupInProgress) return;
+
+  updateBudget();
+  updateConsent();
+
+  if (budget < 20 || budget > 1000) {
+    alert("Please choose your game budget first.");
+    return;
+  }
+
+  if (!consentGiven) {
+    alert("Please agree to the payment terms first.");
+    return;
+  }
+
+  if (
+    !STRIPE_PUBLISHABLE_KEY ||
+    STRIPE_PUBLISHABLE_KEY === "YOUR_STRIPE_PUBLISHABLE_KEY"
+  ) {
+    alert(
+      "Stripe has not been connected yet. " +
+      "The secure backend needs to be configured first."
+    );
+    return;
+  }
+
+  setupInProgress = true;
+
+  const button = document.getElementById("connectCardButton");
+  button.disabled = true;
+  button.textContent = "CONNECTING...";
 
   try {
+    if (!stripe) {
+      stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
+    }
 
-    document.getElementById("setupButton").disabled = true;
+    /*
+      Your backend must create a Stripe SetupIntent
+      for this temporary guest session.
 
-    message.textContent = "Preparing secure card form...";
-
-    stripe = Stripe(STRIPE_PUBLIC_KEY);
-
-    // This endpoint must authenticate the user,
-    // record their consent and create a SetupIntent.
-
+      Expected response:
+      { "clientSecret": "seti_..._secret_..." }
+    */
     const response = await fetch(
-      "YOUR_BACKEND_URL/api/setup-card",
+      "/api/guest/create-setup-intent",
       {
         method: "POST",
-        credentials: "include",
         headers: {
           "Content-Type": "application/json"
         },
+        credentials: "include",
         body: JSON.stringify({
-          consent: true,
-          maximumChargePence: 500,
-          currency: "gbp",
-          chargingType: "game_event"
+          budgetPence: budget * 100,
+          consent: true
         })
       }
     );
 
     if (!response.ok) {
-      throw new Error("Could not prepare card setup.");
+      throw new Error("Could not start secure card setup.");
     }
 
     const data = await response.json();
 
     if (!data.clientSecret) {
-      throw new Error("Missing Stripe setup information.");
+      throw new Error("The server did not return a card setup key.");
     }
 
     elements = stripe.elements({
       clientSecret: data.clientSecret
     });
 
-    const paymentElement = elements.create(
-      "payment"
-    );
+    const paymentElement = elements.create("payment");
 
+    document.getElementById("payment-element").innerHTML = "";
     paymentElement.mount("#payment-element");
 
-    document.getElementById("payment-form").style.display =
-      "block";
+    button.textContent = "CONFIRM CARD DETAILS";
 
-    message.textContent =
-      "Enter your card details securely below.";
+    button.onclick = async function () {
+      const result = await stripe.confirmSetup({
+        elements,
+        confirmParams: {
+          return_url: window.location.origin + "/"
+        },
+        redirect: "if_required"
+      });
+
+      if (result.error) {
+        alert(result.error.message);
+        return;
+      }
+
+      /*
+        The server must verify the SetupIntent and webhook
+        before it considers this guest session payment-ready.
+      */
+      const statusResponse = await fetch(
+        "/api/guest/session-status",
+        {
+          method: "GET",
+          credentials: "include"
+        }
+      );
+
+      const status = await statusResponse.json();
+
+      if (!statusResponse.ok || status.cardReady !== true) {
+        throw new Error(
+          "Card confirmation is awaiting secure server verification."
+        );
+      }
+
+      cardReady = true;
+
+      document.getElementById("cardStatus").textContent =
+        "Card successfully linked for this session.";
+
+      button.textContent = "CARD LINKED";
+      button.disabled = true;
+    };
 
   } catch (error) {
-
-    message.textContent = error.message;
-
+    alert(error.message || "Card setup failed.");
+    button.textContent = "LINK PAYMENT CARD";
+    button.disabled = false;
   } finally {
-
-    document.getElementById("setupButton").disabled = false;
-
+    setupInProgress = false;
   }
 }
 
+async function playGame() {
+  updateBudget();
+  updateConsent();
 
-// --------------------------------
-// SAVE PAYMENT METHOD
-// --------------------------------
-
-document.getElementById("payment-form")
-.addEventListener("submit", async function(event) {
-
-  event.preventDefault();
-
-  const button =
-    document.getElementById("submitPayment");
-
-  const message =
-    document.getElementById("paymentMessage");
-
-  button.disabled = true;
-
-  message.textContent = "Processing card setup...";
+  if (budget < 20 || !consentGiven || !cardReady) {
+    document.getElementById("warning").style.display = "block";
+    openPage("settings");
+    return;
+  }
 
   try {
+    /*
+      The server must independently check:
+      - guest session is valid
+      - consent is recorded
+      - card is verified
+      - budget is within allowed limits
+      - session has not already ended
+    */
+    const response = await fetch(
+      "/api/guest/start-session",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          budgetPence: budget * 100
+        })
+      }
+    );
 
-    const result = await stripe.confirmSetup({
-      elements: elements,
-      confirmParams: {
-        return_url:
-          window.location.origin +
-          window.location.pathname +
-          "?payment_setup=complete"
-      },
-      redirect: "if_required"
-    });
+    const result = await response.json();
 
-    if (result.error) {
-      throw new Error(result.error.message);
+    if (!response.ok) {
+      throw new Error(result.error || "Could not start game.");
     }
 
-    if (result.setupIntent &&
-        result.setupIntent.status === "succeeded") {
+    sessionStarted = true;
 
-      message.textContent =
-        "Card setup successful!";
+    document.getElementById("gameBudget").textContent =
+      "£" + budget.toFixed(2);
 
-      document.getElementById("paymentStatus").textContent =
-        "Card setup submitted successfully. Server confirmation required.";
+    document.getElementById("gameEventCap").textContent =
+      "£" + Math.max(1, Math.floor(budget * 0.05)).toFixed(2);
 
-      setupComplete = true;
-
-    } else {
-
-      message.textContent =
-        "Additional confirmation may be required.";
-
-    }
+    openPage("game");
 
   } catch (error) {
-
-    message.textContent =
-      error.message;
-
-  } finally {
-
-    button.disabled = false;
-
+    alert(error.message);
+    openPage("settings");
   }
-
-});
-
-
-// --------------------------------
-// RETURN FROM STRIPE REDIRECT
-// --------------------------------
-
-const urlParams = new URLSearchParams(
-  window.location.search
-);
-
-if (urlParams.get("payment_setup") === "complete") {
-
-  openPage("paymentPage");
-
-  document.getElementById("paymentMessage").textContent =
-    "Checking your payment setup. Please wait for server confirmation.";
-
 }
 
+async function endGame() {
+  sessionStarted = false;
+
+  try {
+    await fetch("/api/guest/end-session", {
+      method: "POST",
+      credentials: "include"
+    });
+  } catch (error) {
+    console.error("Session ending request failed.", error);
+  }
+
+  resetSession();
+  openPage("menu");
+}
+
+function resetSession() {
+  budget = 0;
+  consentGiven = false;
+  cardReady = false;
+  sessionStarted = false;
+
+  document.getElementById("budgetSlider").value = 20;
+  document.getElementById("budgetDisplay").textContent = "£0.00";
+  document.getElementById("eventCap").textContent = "£0.00";
+  document.getElementById("totalCap").textContent = "£0.00";
+  document.getElementById("consent").checked = false;
+  document.getElementById("cardStatus").textContent =
+    "No card linked for this session.";
+
+  document.getElementById("payment-element").innerHTML = "";
+
+  const button = document.getElementById("connectCardButton");
+  button.disabled = false;
+  button.textContent = "LINK PAYMENT CARD";
+  button.onclick = connectCard;
+
+  updateBudget();
+}
+
+// Ask the backend to expire the guest session when the page
+// is being closed. The server must also enforce session expiry
+// independently; browser close events are not guaranteed.
+window.addEventListener("pagehide", () => {
+  if (sessionStarted) {
+    navigator.sendBeacon("/api/guest/end-session");
+  }
+});
+
+// Floating hearts
+for (let i = 0; i < 12; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "♡";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDelay = Math.random() * 8 + "s";
+  document.body.appendChild(heart);
+}
+
+resetSession();
 </script>
 
 </body>
