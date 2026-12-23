@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>My Game</title>
 
 <style>
@@ -14,179 +13,311 @@
 
 body {
   margin: 0;
-  background-image: url('https://i.pinimg.com/originals/25/bf/81/25bf8179ea59242928d44c80748179a6.gif');
-  color: white;
+  min-height: 100vh;
   font-family: Arial, sans-serif;
+  color: #c65c98;
+  background: linear-gradient(
+    135deg,
+    #fff1d9,
+    #fff4f8,
+    #ffe5f2
+  );
+  overflow-x: hidden;
 }
+
+/* FLOATING HEARTS */
+
+.heart {
+  position: fixed;
+  color: #f4a8ce;
+  opacity: 0.4;
+  animation: float 8s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+  }
+}
+
+/* PAGE LAYOUT */
 
 .page {
   min-height: 100vh;
   display: none;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  text-align: center;
-  padding: 20px;
+  padding: 25px 15px;
+  position: relative;
+  z-index: 1;
 }
 
-button {
-  width: 220px;
-  padding: 17px;
-  margin: 10px;
-  border: none;
-  border-radius: 8px;
-  font-size: 19px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  opacity: 0.8;
-}
-
-/* WARNING PAGE */
-
-#warningPage {
+#menuPage {
   display: flex;
 }
 
-#warningPage h1 {
-  color: #ff3333;
-  font-size: 45px;
+/* MAIN CARD */
+
+.menu-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 35px 30px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: 0 15px 45px rgba(225,120,170,0.12);
+  backdrop-filter: blur(15px);
+  text-align: center;
 }
 
-.warningText {
-  max-width: 500px;
-  color: #cccccc;
-  line-height: 1.6;
-  margin-bottom: 30px;
+/* GAME LOGO */
+
+.logo {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#ffe0ed,#f7afd2);
+  border: 4px solid white;
+  box-shadow: 0 0 0 4px #f4c3dc;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 55px;
 }
 
-.confirm {
-  background: #ffffff;
-  color: #111111;
-}
-
-/* MAIN MENU */
-
-#mainMenu h1 {
-  font-size: clamp(45px, 10vw, 85px);
-  margin-bottom: 10px;
+h1 {
+  font-size: 36px;
+  color: #e875b7;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
 }
 
 .subtitle {
-  color: #aaaaaa;
-  font-size: 18px;
-  margin-bottom: 35px;
+  color: #d58bb3;
+  font-size: 14px;
+  margin-bottom: 30px;
 }
 
-.play {
-  background: white;
-  color: black;
-}
+/* BUTTONS */
 
-.settings {
-  background: #333333;
-  color: white;
-}
-
-/* SETTINGS */
-
-#settingsPanel {
-  display: none;
-  margin-top: 25px;
-  padding: 20px;
-  background: #222222;
-  border-radius: 10px;
+.menu-button {
+  display: block;
   width: 100%;
-  max-width: 350px;
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 30px;
+  border: 1px solid #f0c2da;
+  background: rgba(255,255,255,0.75);
+  color: #bd6a98;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
+.menu-button:hover {
+  transform: scale(1.04);
+}
+
+.primary {
+  background: linear-gradient(90deg,#ee9ac9,#ed75b8);
+  color: white;
+  border: none;
+  box-shadow: 0 5px 15px #ed9acb80;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #db9bbc;
+}
+
+/* OTHER PAGES */
+
+.page-title {
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+.setting-option {
+  padding: 12px;
+  background: white;
+  border-radius: 12px;
+  margin: 12px 0;
+  color: #bd6a98;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #ed83bd;
+}
+
+@media(max-width: 450px) {
+  .menu-card {
+    padding: 30px 22px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<!-- WARNING PAGE -->
+<!-- FLOATING HEARTS -->
 
-<div class="page" id="warningPage">
-
-  <h1>WARNING</h1>
-
-  <div class="warningText">
-    <p>
-      <!-- CHANGE YOUR WARNING TEXT HERE -->
-      First, this is an adult, 18+ game. Do not press confirm if you are under the age of 18.
-      Secondly, This game is heavily centered around findom & hypno. Do not attempt to 
-      participate if you are not prepared to lose money.
-    </p>
-
-    <p>
-      By pressing CONFIRM, you acknowledge this warning
-      and agree to continue.
-    </p>
-  </div>
-
-  <button class="confirm" onclick="confirmWarning()">
-    CONFIRM
-  </button>
-
-</div>
-
+<div id="hearts"></div>
 
 <!-- MAIN MENU -->
 
-<div class="page" id="mainMenu">
+<section class="page" id="menuPage">
+<div class="menu-card">
 
+  <div class="logo">♡</div>
+
+  <!-- CHANGE GAME TITLE -->
   <h1>MY GAME</h1>
 
-  <p class="subtitle">Welcome to my game.</p>
+  <!-- CHANGE SUBTITLE -->
+  <div class="subtitle">
+    ✧ your adventure begins here ✧
+  </div>
 
-  <button class="play" onclick="playGame()">
-    PLAY
+  <button class="menu-button primary"
+    onclick="openPage('gamePage')">
+    ▶ PLAY GAME
   </button>
 
-  <button class="settings" onclick="openSettings()">
-    SETTINGS
+  <button class="menu-button"
+    onclick="continueGame()">
+    CONTINUE
   </button>
 
-  <div id="settingsPanel">
-    <h2>Settings</h2>
-    <p>Game settings will go here.</p>
+  <button class="menu-button"
+    onclick="openPage('settingsPage')">
+    ⚙ SETTINGS
+  </button>
 
-    <button class="settings" onclick="closeSettings()">
-      BACK
-    </button>
+  <button class="menu-button"
+    onclick="openPage('creditsPage')">
+    ♡ CREDITS
+  </button>
+
+  <div class="footer">
+    ✧ made with love ✧
   </div>
 
 </div>
+</section>
+
+
+<!-- GAME PAGE -->
+
+<section class="page" id="gamePage">
+<div class="menu-card">
+
+  <h1>GAME</h1>
+
+  <p>Your actual game will go here.</p>
+
+  <button class="menu-button"
+    onclick="openPage('menuPage')">
+    BACK TO MENU
+  </button>
+
+</div>
+</section>
+
+
+<!-- SETTINGS PAGE -->
+
+<section class="page" id="settingsPage">
+<div class="menu-card">
+
+  <h1 class="page-title">SETTINGS</h1>
+
+  <div class="setting-option">
+    <p>Music Volume</p>
+    <input type="range" min="0" max="100" value="50">
+  </div>
+
+  <div class="setting-option">
+    <p>Sound Volume</p>
+    <input type="range" min="0" max="100" value="70">
+  </div>
+
+  <button class="menu-button"
+    onclick="openPage('menuPage')">
+    BACK
+  </button>
+
+</div>
+</section>
+
+
+<!-- CREDITS PAGE -->
+
+<section class="page" id="creditsPage">
+<div class="menu-card">
+
+  <h1>CREDITS</h1>
+
+  <p>Game created by YOU.</p>
+  <p>Thank you for playing!</p>
+
+  <button class="menu-button"
+    onclick="openPage('menuPage')">
+    BACK
+  </button>
+
+</div>
+</section>
 
 
 <script>
 
-// WARNING CONFIRMATION
+// PAGE NAVIGATION
 
-function confirmWarning() {
-  document.getElementById("warningPage").style.display = "none";
-  document.getElementById("mainMenu").style.display = "flex";
+function openPage(pageId) {
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.style.display = "none";
+  });
+
+  document.getElementById(pageId).style.display = "flex";
 }
 
-// PLAY BUTTON
+// CONTINUE BUTTON
 
-function playGame() {
-  alert("Game starting!");
+function continueGame() {
+  alert("No saved game found!");
 }
 
-// SETTINGS BUTTON
+// FLOATING HEART GENERATOR
 
-function openSettings() {
-  document.getElementById("settingsPanel").style.display = "block";
-}
+const heartContainer = document.getElementById("hearts");
 
-// SETTINGS BACK BUTTON
+for (let i = 0; i < 18; i++) {
 
-function closeSettings() {
-  document.getElementById("settingsPanel").style.display = "none";
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML = "♥";
+
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.fontSize = (10 + Math.random() * 15) + "px";
+  heart.style.animationDuration = (6 + Math.random() * 8) + "s";
+  heart.style.animationDelay = Math.random() * 8 + "s";
+
+  heartContainer.appendChild(heart);
 }
 
 </script>
